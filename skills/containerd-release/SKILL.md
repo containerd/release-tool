@@ -97,7 +97,8 @@ When auditing PRs on a release branch, they are often cherry-picks. **Always tra
    ```
 
 - Read the original PR's description and comments to generate a better, more descriptive release note.
-- **Sibling Cherry-Pick Audit:** Check if the same change has been cherry-picked to other active release branches (e.g., `release/2.x`). Sibling PRs on other branches might have more polished `release-note` blocks or valuable review comments. **Always ensure consistency in the release note wording across all active release branches for the same change.**
+- **Sibling Cherry-Pick Audit:** Check if the same change has been cherry-picked to the other supported release branches. Sibling PRs on other branches might have more polished `release-note` blocks or valuable review comments. **Always ensure consistency in the release note wording across all supported release branches for the same change.**
+  - A **supported release** is an entry in [`releases/support.toml`](https://raw.githubusercontent.com/containerd/containerd/main/releases/support.toml) on containerd/containerd `main` that has a `vX.Y.0` tag and an `end_of_life` that has not passed (`end_of_life` is the first unsupported day; a month-only value covers that whole month). Release branches do not carry the file, and `release/X.Y` branches remain after End of Life.
   > [!IMPORTANT]
   > **Do not rely solely on the sibling release preparation PR's description** (which may be truncated in logs or incomplete). **Query the individual sibling PRs directly** (e.g., using `gh pr view <sibling-number>`) to inspect their exact `release-note` blocks and ensure you use the most polished version.
 - Check if it was associated with a security advisory or if it was determined **not** to be a vulnerability (e.g., "security hardening" vs. "vulnerability fix").
