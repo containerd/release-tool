@@ -42,8 +42,7 @@ Welcome to the {{.Tag}} release of {{.ProjectName}}!
 {{- end}}
 {{- end}}
 
-Please try out the release binaries and report any issues at
-https://github.com/{{.GithubRepo}}/issues.
+Please try out the release binaries and report any issues at https://github.com/{{.GithubRepo}}/issues.
 
 {{- range  $note := .Notes}}
 

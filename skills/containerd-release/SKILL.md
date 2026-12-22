@@ -149,6 +149,7 @@ Create a new file `releases/v<VERSION>.toml`.
 
 ### Correct TOML Formatting:
 Ensure the TOML file follows the standard project format, including the correct `ignore_deps` and `postface` sections.
+- **Line wrapping:** Write each prose paragraph in `preface` and `postface` on one line. GitHub renders newlines as line breaks in pull request descriptions and release notes.
 - **Preface Consistency:** Keep the preface wording consistent with past releases (e.g., "contains various fixes and improvements"). Do **not** call out Go toolchain updates or minor changes in the preface; reserve the preface for notable changes or actual containerd/dependency security updates.
 
 ```toml
@@ -166,8 +167,7 @@ previous = "v2.2.2"
 pre_release = false
 
 preface = """\
-The third patch release for containerd 2.2 contains various fixes
-and updates including a security patch.
+The third patch release for containerd 2.2 contains various fixes and updates including a security patch.
 
 ### Security Updates
 
@@ -180,8 +180,7 @@ postface = """\
 * `containerd-<VERSION>-<OS>-<ARCH>.tar.gz`:         ✅Recommended. Dynamically linked with glibc 2.35 (Ubuntu 22.04).
 * `containerd-static-<VERSION>-<OS>-<ARCH>.tar.gz`:  Statically linked. Expected to be used on Linux distributions that do not use glibc >= 2.35. Not position-independent.
 
-In addition to containerd, typically you will have to install [runc](https://github.com/opencontainers/runc/releases)
-and [CNI plugins](https://github.com/containernetworking/plugins/releases) from their official sites too.
+In addition to containerd, typically you will have to install [runc](https://github.com/opencontainers/runc/releases) and [CNI plugins](https://github.com/containernetworking/plugins/releases) from their official sites too.
 
 See also the [Getting Started](https://github.com/containerd/containerd/blob/main/docs/getting-started.md) documentation.
 """
